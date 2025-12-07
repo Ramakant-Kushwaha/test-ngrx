@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { Observable, of } from 'rxjs';
-import { addNewUser, startFetch } from './user-action';
-import { getAllUsers } from './user-selector';
-import { User } from './user-state';
+import { take } from 'rxjs';
+import { UserState } from './models/user';
+import * as fromUserAction from './store/action/user-actions';
+import * as fromUserSelection from './store/selectors/user-selector';
 
 @Component({
   selector: 'app-users',
@@ -11,47 +12,30 @@ import { User } from './user-state';
   styleUrl: './users.component.css',
 })
 export class UsersComponent {
-  public user$: Observable<any>;
+  constructor(private store: Store<UserState>, private router: Router) {}
 
-  constructor(private store: Store) {
-    this.user$ = of([]);
+  addUsers() {
+    this.router.navigate(['users', 'create']);
   }
 
-  columns = [
-    {
-      columnDef: 'id',
-      header: 'No.',
-      cell: (element: User) => `${element.id}`,
-    },
-    {
-      columnDef: 'name',
-      header: 'Name',
-      cell: (element: User) => `${element.name}`,
-    },
-    {
-      columnDef: 'description',
-      header: 'Description',
-      cell: (element: User) => `${element.description}`,
-    },
-  ];
-  displayedColumns = this.columns.map((c) => c.columnDef);
+  showUserList() {
+    this.router.navigate(['users', 'list']);
+  }
 
-  ngOnInit(): void {
-    this.user$ = this.store.select(getAllUsers);
-    setTimeout(() => {
-      this.store.dispatch(startFetch());
+  removeColumn() {}
 
-      this.user$.subscribe((res) => console.log(res));
-    }, 1000);
+  public removeUser() {
+    this.store
+      .select(fromUserSelection.getSelectedUserId)
+      .pipe(take(1))
+      .subscribe((res) => {
+        res.forEach((id) => {
+          this.store.dispatch(new fromUserAction.RemoveUser(id));
+        });
+      });
+  }
 
-    setTimeout(() => {
-      this.store.dispatch(
-        addNewUser({
-          id: 10,
-          name: 'Ankit',
-          description: 'Ankit',
-        })
-      );
-    }, 3000);
+  refreshUserList() {
+    this.store.dispatch(new fromUserAction.LoadUserList());
   }
 }

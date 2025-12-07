@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { CounterComponent } from './counter/counter.component';
 import { HomeComponentComponent } from './home-component/home-component.component';
 
 const routes: Routes = [
@@ -9,15 +8,6 @@ const routes: Routes = [
     component: HomeComponentComponent,
   },
 
-  {
-    path: 'counter',
-    component: CounterComponent,
-  },
-  {
-    path: 'posts',
-    loadChildren: () =>
-      import('./posts/posts.module').then((m) => m.PostsModule),
-  },
   {
     path: 'users',
     loadChildren: () =>

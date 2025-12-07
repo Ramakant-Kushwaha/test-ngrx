@@ -1,0 +1,27 @@
+<div class="users-data">
+  <table mat-table [dataSource]="users$" class="mat-elevation-z8 demo-table">
+    @for (column of columns; track column) {
+    <ng-container [matColumnDef]="column.columnDef">
+      <th mat-header-cell *matHeaderCellDef>
+        {{ column.header }}
+      </th>
+      @if (column.columnDef !== 'selection' ) {
+
+      <td mat-cell *matCellDef="let row">
+        {{ column.cell(row) }}
+      </td>
+      } @else {
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox
+          [checked]="(selectedUserIds$ | async)?.includes(+column.data(row))"
+          (change)="selectUserId($event.checked, column.data(row))"
+        ></mat-checkbox>
+      </td>
+      }
+    </ng-container>
+    }
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+</div>

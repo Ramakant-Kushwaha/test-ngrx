@@ -1,51 +1,71 @@
 {
-  "posts": [
+  "users": [
     {
       "id": "1",
-      "title": "Hello Angular",
-      "content": "Demo content"
+      "userName": "John",
+      "status": "ACTIVE",
+      "selection": false,
+      "firstName": "John",
+      "lastName": "Doe"
     },
+    {
+      "id": "2",
+      "userName": "Rohit",
+      "status": "INACTIVE",
+      "selection": false,
+      "firstName": "Rohit",
+      "lastName": "Sharma"
+    },
+    {
+      "id": "3",
+      "userName": "MS",
+      "status": "ACTIVE",
+      "selection": false,
+      "firstName": "MS",
+      "lastName": "Dhoni"
+    },
+    {
+      "id": "4",
+      "userName": "PK",
+      "status": "ACTIVE",
+      "selection": false,
+      "firstName": "look",
+      "lastName": "up"
+    },
+    {
+      "id": "88",
+      "userName": "pp",
+      "firstName": "pp",
+      "lastName": "pp",
+      "status": "INACTIVE"
+    },
+    {
+      "id": "7",
+      "userName": "p",
+      "firstName": "p",
+      "lastName": "p",
+      "status": "INACTIVE"
+    },
+    {
+      "id": "25",
+      "userName": "P",
+      "firstName": "pP",
+      "lastName": "P",
+      "status": "INACTIVE"
+    },
+    {
+      "id": "46",
+      "userName": "nEW USER",
+      "firstName": "ADDED",
+      "lastName": "DED",
+      "status": "INACTIVE"
+    }
+  ],
+  "posts": [
     {
       "id": "2",
       "title": "JSON Server",
       "content": "Works great!"
-    }
-  ],
-  "users": [
-    {
-      "id": "1",
-      "name": "John Doe",
-      "description": "Primary profile for John Doe, main account holder."
-    },
-    {
-      "id": "2",
-      "name": "John Doe 1",
-      "description": "Secondary profile linked to the main John Doe account."
-    },
-    {
-      "id": "3",
-      "name": "John Doe 2",
-      "description": "Backup user profile created for testing purposes."
-    },
-    {
-      "id": "4",
-      "name": "John Doe 3",
-      "description": "Temporary account used for administrative tasks."
-    },
-    {
-      "id": 10,
-      "name": "Ankit",
-      "description": "Ankit"
-    },
-    {
-      "id": 10,
-      "name": "Ankit",
-      "description": "Ankit"
-    },
-    {
-      "id": 10,
-      "name": "Ankit",
-      "description": "Ankit"
     }
   ]
 }

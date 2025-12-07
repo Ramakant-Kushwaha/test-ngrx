@@ -1,15 +1,6 @@
-<table mat-table [dataSource]="user$" class="mat-elevation-z8 demo-table">
-  @for (column of columns; track column) {
-  <ng-container [matColumnDef]="column.columnDef">
-    <th mat-header-cell *matHeaderCellDef>
-      {{ column.header }}
-    </th>
-    <td mat-cell *matCellDef="let row">
-      {{ column.cell(row) }}
-    </td>
-  </ng-container>
-  }
-
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-</table>
+<button mat-raised-button (click)="addUsers()">Add User</button>
+<button mat-raised-button (click)="removeUser()">Remove user</button>
+<button mat-raised-button (click)="removeColumn()">Edit selected users</button>
+<button mat-raised-button (click)="refreshUserList()">Refresh user list</button>
+<button mat-raised-button (click)="showUserList()">Show user list</button>
+<router-outlet></router-outlet>

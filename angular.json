@@ -6,6 +6,10 @@
     "test-ngrx": {
       "projectType": "application",
       "schematics": {
+        "@schematics/angular:application": {
+          "skipTests": true
+        },
+
         "@schematics/angular:component": {
           "standalone": false
         },
